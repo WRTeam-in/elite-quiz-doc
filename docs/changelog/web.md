@@ -10,6 +10,30 @@ This page documents the version history and updates for the Elite Quiz Web appli
 
 
 <details open>
+<summary><h2>Version 3.0.5 (21 Dec 2026)</h2></summary>
+<ul>
+- <span className="badge badge--success">Added</span> Images and click actions in notifications
+- <span className="badge badge--info">Improved</span> Web UI improvements
+- <span className="badge badge--danger">Fixed</span> Minor bug fixes
+- <span className="badge badge--danger">Fixed</span> Notification image issue in the admin panel
+- <span className="badge badge--success">Added</span> SVG support for questions in the admin panel
+</ul>
+</details>
+
+<details>
+<summary><h2>Version 3.0.4 (15 Dec 2026)</h2></summary>
+<ul>
+- <span className="badge badge--success">Added</span> LaTeX in every quiz module. Math now renders in Quiz Zone, Fun & Learn, Contest, Battle, Bookmarks and Exam, including inline math inside normal text
+- <span className="badge badge--success">Added</span> Daily Quiz button disabled during its countdown
+- <span className="badge badge--info">Improved</span> Spin & Win labels. The timer shows "Renews in" once all spins are used, and the spin counter displays correctly between spins
+- <span className="badge badge--success">Added</span> Per-question LaTeX support for every quiz module in the admin panel
+- <span className="badge badge--success">Added</span> Data export for every table in the admin panel
+- <span className="badge badge--info">Improved</span> Analytics page in the admin panel
+- <span className="badge badge--info">Improved</span> Optimized APIs to handle higher traffic and load
+</ul>
+</details>
+
+<details>
 <summary><h2>Version 3.0.3 (26 Nov 2026)</h2></summary>
 <ul>
 - <span className="badge badge--success">Added</span> Spin wheel

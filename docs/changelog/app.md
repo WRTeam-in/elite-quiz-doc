@@ -6,6 +6,37 @@ sidebar_position: 2
 
 This page documents the version history and updates for the Elite Quiz Mobile application.
 
+## v3.0.5 (21 Dec 2026)
+
+```
+- Added: Notifications with images.
+- Added: Tapping a notification opens the relevant category.
+- Added: Swipe between dashboard tabs.
+- Fixed: LaTeX question issue.
+- Fixed: Login verification email issue.
+- Fixed: Resend verification issue.
+- Fixed: Setting guessed letters in the quiz.
+
+Admin Panel:
+- Added: SVG support for questions.
+- Fixed: Notification image issue.
+```
+
+## v3.0.4 (15 Dec 2026)
+
+```
+- Added: LaTeX support in all quiz modules.
+- Added: Timer on the Spin Wheel.
+- Improved: UI updates.
+- Fixed: Bug fixes and performance improvements.
+
+Admin Panel:
+- Added: Per-question LaTeX support in every quiz module.
+- Added: Data export for every table.
+- Improved: Analytics page.
+- Improved: Optimized APIs to handle higher traffic and load.
+```
+
 ## v3.0.3 (26 Nov 2026)
 
 ```

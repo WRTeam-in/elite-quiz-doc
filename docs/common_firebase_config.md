@@ -201,14 +201,69 @@ Since v3.0.0, battles use the **Realtime Database** instead of Firestore. You do
    - Delete any existing rules, paste in the following, and click **Publish**:
 
    ```json
-   {
-     "rules": {
-       ".read": "auth != null",
-       ".write": "auth != null",
-       "battleRooms": {
-         ".indexOn": ["roomCode", "categoryId", "type"]
-       }
-     }
+      {
+      "rules": {
+         "battleRooms": {
+            ".indexOn": ["roomCode", "categoryId", "type"],
+            "$roomCode": {
+            ".read": "auth != null",
+            ".write": "auth != null && ((!data.exists() && newData.child('createdBy').val() === auth.uid && newData.child('players/' + auth.uid).exists()) || (!newData.exists() && (!data.exists() || data.child('createdBy').val() === auth.uid)) || data.child('players/' + auth.uid).exists() || (data.child('status').val() === 'waiting' && !data.child('players/' + auth.uid).exists() && newData.child('players/' + auth.uid).exists() && newData.child('players/' + data.child('createdBy').val()).exists()))",
+            ".validate": "$roomCode.length <= 12 && newData.child('roomCode').val() === $roomCode",
+            "createdBy": { ".validate": "!data.exists() || newData.val() === data.val()" },
+            "entryFee": { ".validate": "!data.exists() || newData.val() === data.val()" },
+            "backendRoomId": { ".validate": "!data.exists() || newData.val() === data.val()" },
+            "userLimit": { ".validate": "!data.exists() || newData.val() === data.val()" },
+            "categoryId": { ".validate": "!data.exists() || newData.val() === data.val()" },
+            "contentTypeId": { ".validate": "!data.exists() || newData.val() === data.val()" },
+            "type": { ".validate": "(!data.exists() || newData.val() === data.val()) && (newData.val() === 'individual' || newData.val() === 'one_vs_one' || newData.val() === 'group')" },
+            "status": { ".validate": "newData.val() === 'waiting' || newData.val() === 'inProgress' || newData.val() === 'finished'" },
+            "createdAt": { ".validate": "data.exists() ? newData.val() === data.val() : newData.val() === now" },
+            "players": {
+               "$uid": {
+                  "score": { ".validate": "$uid === auth.uid || newData.val() === data.val()" },
+                  "answeredCount": { ".validate": "$uid === auth.uid || newData.val() === data.val()" },
+                  "userId": { ".validate": "$uid === auth.uid || newData.val() === data.val()" },
+                  "ready": { ".validate": "$uid === auth.uid || newData.val() === data.val()" },
+                  "connected": { ".validate": "$uid === auth.uid || newData.val() === data.val()" },
+                  "name": { ".validate": "newData.isString() && newData.val().length <= 60" },
+                  "profileUrl": { ".validate": "newData.isString() && newData.val().length <= 500" }
+               }
+            }
+            }
+         },
+         "battleMessages": {
+            "$roomCode": {
+            ".read": "auth != null && root.child('battleRooms/' + $roomCode + '/players/' + auth.uid).exists()",
+            ".write": "auth != null && !newData.exists() && (!root.child('battleRooms/' + $roomCode).exists() || root.child('battleRooms/' + $roomCode + '/players/' + auth.uid).exists())",
+            "$msgId": {
+               ".write": "auth != null && !data.exists() && root.child('battleRooms/' + $roomCode + '/players/' + auth.uid).exists()",
+               ".validate": "newData.child('by').val() === auth.uid && newData.child('message').isString() && newData.child('message').val().length <= 300 && newData.child('isTextMessage').isBoolean() && newData.child('sentAt').val() === now"
+            }
+            }
+         },
+         "userBattleRooms": {
+            "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid"
+            }
+         },
+         "battleQueue": {
+            "$bucketKey": {
+            ".read": "auth != null",
+            ".validate": "$bucketKey === 'any' || $bucketKey.beginsWith('category_') || $bucketKey.beginsWith('contentType_')",
+            "$roomCode": {
+               ".write": "auth != null && (newData.exists() ? newData.child('createdBy').val() === root.child('battleRooms/' + $roomCode + '/createdBy').val() : (!data.exists() || data.child('createdBy').val() === auth.uid || !root.child('battleRooms/' + $roomCode).exists() || root.child('battleRooms/' + $roomCode + '/status').val() !== 'waiting' || root.child('battleRooms/' + $roomCode + '/players/' + auth.uid).exists()))",
+               ".validate": "newData.child('createdAt').val() === now"
+            }
+            }
+         },
+         "battleRoomResults": {
+            "$roomCode": {
+            ".read": "auth != null",
+            ".write": false
+            }
+         }
+      }
    }
    ```
 

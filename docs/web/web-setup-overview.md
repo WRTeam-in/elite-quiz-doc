@@ -1,4 +1,5 @@
 ---
+sidebar_label: Web Setup Overview
 sidebar_position: 2
 ---
 
