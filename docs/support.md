@@ -25,9 +25,9 @@ If you need additional help, our dedicated support team is available through mul
 
 #### Mobile App Support
 
-- **Contact**: Priyansh Parmar
-- **Platform**: [Microsoft Teams](https://teams.live.com/l/invite/FEAog3ZODgiEtZhlQM)
-- **WhatsApp**: [+91 8849493106](https://wa.me/918849493106)
+- **Contact**: Priyanka Sarvaiya
+- **Platform**: [Microsoft Teams](https://teams.live.com/l/invite/FEAXsVRtAvDPKkxyA?v=g1)
+- **WhatsApp**: [+91 6351885715](https://wa.me/916351885715)
 - **Scope**: Mobile app setup, features, and troubleshooting
 
 #### Web Application Support
@@ -39,9 +39,9 @@ If you need additional help, our dedicated support team is available through mul
 
 #### Admin Panel Support
 
-- **Contact**: Meet Bhalodia
-- **Platform**: [Microsoft Teams](https://teams.live.com/l/invite/FEAwZ9xXVOMiEuNZQ?v=g1)
-- **WhatsApp**: [+91 6354522943](https://wa.me/916354522943)
+- **Contact**: Tarun Payan
+- **Platform**: [Microsoft Teams](https://teams.live.com/l/invite/FEAHPjbjxrvpVl7Nw?v=g1)
+- **WhatsApp**: [+91 9016542717](https://wa.me/9016542717)
 - **Scope**: Admin panel setup, configuration
 
 #### Email Support
